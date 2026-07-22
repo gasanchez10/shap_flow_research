@@ -1,0 +1,43 @@
+{
+  // VSCode debugger for toy_dag_shapleyflow.py.
+  //
+  // The breakpoints live INSIDE toy_dag_shapleyflow.py as guarded
+  // `if DEBUG: breakpoint()` calls (grep them with:  grep -n "BREAKPOINT Parte" ).
+  // They fire only when SHAPLEY_DEBUG is set, which the first config below does.
+  // See DEBUG_BREAKPOINTS.md.
+  //
+  // The interpreter is pinned to the project .venv so flow.py's deps resolve.
+  // `justMyCode: false` lets you Step Into (F11) the algorithm inside flow.py.
+  //
+  // If your Python extension is old and does not know "debugpy", change the
+  // "type" fields from "debugpy" to "python".
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // >>> USE THIS ONE TO DEBUG <<<  SHAPLEY_DEBUG=1 activa los breakpoints.
+      "name": "Debug toy DAG (breakpoints)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/toy_dag_shapleyflow.py",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "redirectOutput": true,
+      "env": { "SHAPLEY_DEBUG": "1" }
+    },
+    {
+      // Corre el demo completo (PARTES 0-5) SIN detenerse.
+      "name": "Run toy DAG (sin breakpoints)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/toy_dag_shapleyflow.py",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "redirectOutput": true,
+      "env": { "PYTHONBREAKPOINT": "0" }
+    }
+  ]
+}
