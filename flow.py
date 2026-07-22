@@ -25,6 +25,19 @@ import dill
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 
+# ---------------------------------------------------------------------
+# DEBUG (opt-in, no afecta uso normal): puntos de parada para entender
+# paso a paso el algoritmo de CreditFlow. Solo actua si SHAPLEY_DEBUG esta
+# definida, y cada tag se dispara UNA sola vez por proceso (no una vez por
+# llamada), para poder ver el mecanismo completo en la primera corrida sin
+# quedar atrapado en los miles de runs de Monte Carlo de corridas futuras.
+# ---------------------------------------------------------------------
+_SHAPLEY_DEBUG_FIRED = set()
+def _shapley_debug_bp(tag):
+    if os.environ.get("SHAPLEY_DEBUG") and tag not in _SHAPLEY_DEBUG_FIRED:
+        _SHAPLEY_DEBUG_FIRED.add(tag)
+        breakpoint()
+
 class GraphIterator:
     '''
     iterator for nodes in a graph
@@ -239,7 +252,8 @@ class Graph:
     def reset(self):
 
         assert check_unique_node_names(self), "node names not unique"
-        
+
+        _shapley_debug_bp("graph_reset")  # aqui se muestrean baseline/target de cada nodo
         baseline_values = self.sample_all(self.baseline_sampler)
         target_values = self.sample_all(self.target_sampler)
 
@@ -514,6 +528,7 @@ class CreditFlow:
         if node is None or node.from_node is None:
             return
 
+        _shapley_debug_bp("accumulate_credit")  # aqui se ACUMULA el credito de la arista from_node->node
         self.edge_credit[node.from_node][node] += val
         if self.verbose:
             print(f"assign {val[0]} credit{'s' if val[0] != 0 else ''} to {node.from_node}->{node}")
@@ -532,6 +547,7 @@ class CreditFlow:
                 dot_edge.attr['fontcolor'] = "black"                
                 dot_edge.attr['label'] = eval(dot_edge.attr['label'])
                 
+        _shapley_debug_bp("propagate_credit")  # aqui se propaga el credito hacia arriba (recursion)
         self.credit(node.from_node, val) # propagate upward
 
     
@@ -540,15 +556,18 @@ class CreditFlow:
         method consistent with distributed edge axioms
         '''
         if node.is_target_node:
+            _shapley_debug_bp("delta_to_sink")  # el delta (val - last_val) llega al sumidero
             self.credit(node, node.val - node.last_val)
             return
 
+        _shapley_debug_bp("children_order")  # AZAR: se baraja el orden de los hijos de node
         children_order = np.random.permutation(node.children)
         for c in children_order:
 
             c.from_node = node
             c.last_val = c.val
             c.visible_arg_values[node] = node.val
+            _shapley_debug_bp("recompute_child")  # se RECALCULA el hijo con el nuevo valor del padre
             c.val = c.f(*[c.visible_arg_values[arg] for arg in c.args])
 
             if self.verbose:
@@ -718,34 +737,35 @@ class CreditFlow:
         run shap flow algorithm to fairly allocate credit for distributed edge
         axioms
         '''
-        sources = get_source_nodes(self.graph)
+        sources = get_source_nodes(self.graph)  # nodos sin padres (s1, s2): se calculan UNA sola vez
         # random sample valid timelines
         if self.silent:
-            run_range = range(self.nruns)            
+            run_range = range(self.nruns)  # silencioso: sin barra de progreso
         else:
-            run_range = tqdm.trange(self.nruns, desc='bruteforce sampling')
-        
-        for _ in run_range:
+            run_range = tqdm.trange(self.nruns, desc='bruteforce sampling')  # con barra de progreso (tqdm)
+
+        for _ in run_range:  # 1 vuelta = 1 muestra Monte Carlo; se promedian nruns vueltas al final
             # make value back to baselines
-            self.reset()
-            
-            order = list(np.random.permutation(sources))
+            self.reset()  # reinicia TODO el grafo: val=last_val=baseline, from_node=None (todo "apagado")
+
+            _shapley_debug_bp("source_order")  # AZAR principal: se baraja el orden de las FUENTES
+            order = list(np.random.permutation(sources))  # ej: [s2, s1] o [s1, s2], al azar
             if self.verbose:
                 print(f"\n----> using order {order}")
                 print("background " +\
                       ", ".join(map(lambda node: f"{node}: {node.last_val[0]}",
                                     order)))
             # follow the order
-            for node in order:
-                node.last_val = node.val # update last val
-                node.val = node.target # turn on the node
-                node.from_node = None # turn off the source
+            for node in order:  # "enciende" cada fuente, una por una, en el orden ya sorteado
+                node.last_val = node.val # update last val   (guarda el valor previo p/ calcular el delta)
+                node.val = node.target # turn on the node    (la fuente pasa de baseline a target)
+                node.from_node = None # turn off the source  (marca: este cambio viene de "afuera")
 
                 if self.verbose:
                     print(f"turn on edge from external source to {node}")
                     print(f"{node} changes from {node.last_val[0]} to {node.val[0]}")
-                    if self.visualize:
-                        if node not in self.dot:
+                    if self.visualize:  # --- bloque opcional: solo dibuja el grafo (graphviz) ---
+                        if node not in self.dot:               # no afecta el algoritmo, se puede ignorar
                             self.dot.add_node(node)
                         dot_node = self.dot.get_node(node)
                         label = dot_node.attr['label']
@@ -759,13 +779,15 @@ class CreditFlow:
                             dot_node.attr['color'] = dot_node_color or "black"
                         elif node.val == node.target:
                             dot_node.attr['color'] = "green"
-                        
-                self.dfs(node)
+                        # --- fin bloque de visualizacion ---
+
+                self.dfs(node)  # propaga el cambio de ESTA fuente por el DAG y reparte credito (ver dfs())
 
         # normalize edge credit
-        for _, v in self.edge_credit.items():
-            for node2 in v:
-                v[node2] = v[node2] / self.nruns
+        _shapley_debug_bp("average_credit")  # PROMEDIO final: edge_credit / nruns
+        for _, v in self.edge_credit.items():      # recorre cada nodo ORIGEN de arista (from_node)
+            for node2 in v:                        # recorre cada nodo DESTINO acreditado desde ese origen
+                v[node2] = v[node2] / self.nruns    # promedia el credito acumulado sobre las nruns corridas
 
     def run(self, method='bruteforce_sampling', len_bg=1, method_type="distributed"):
         '''

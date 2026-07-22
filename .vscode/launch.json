@@ -1,21 +1,24 @@
 {
-  // VSCode debugger for toy_dag_shapleyflow.py.
+  // VSCode debugger para el demo de Shapley Flow sobre el DAG de juguete.
   //
-  // The breakpoints live INSIDE toy_dag_shapleyflow.py as guarded
-  // `if DEBUG: breakpoint()` calls (grep them with:  grep -n "BREAKPOINT Parte" ).
-  // They fire only when SHAPLEY_DEBUG is set, which the first config below does.
-  // See DEBUG_BREAKPOINTS.md.
+  // Dos formas de correrlo:
+  //   1) toy_dag_shapleyflow.py  -- el demo COMPLETO (Partes 0-5) en un solo archivo.
+  //   2) ejercicioN_*.py         -- cada parte por separado (Ejercicios 1-4),
+  //      cada uno guarda su salida en resultados/ejercicioN_*.txt (via toy_common.py).
   //
-  // The interpreter is pinned to the project .venv so flow.py's deps resolve.
-  // `justMyCode: false` lets you Step Into (F11) the algorithm inside flow.py.
+  // Los breakpoints viven DENTRO de cada script como `if DEBUG: breakpoint()`
+  // (grep: grep -rn "breakpoint()" *.py). Se activan solo si SHAPLEY_DEBUG
+  // esta definida, lo cual hacen las configs de "Debug"/"Ejercicio" de abajo.
   //
-  // If your Python extension is old and does not know "debugpy", change the
-  // "type" fields from "debugpy" to "python".
+  // El interprete esta fijado al .venv del proyecto. `justMyCode: false`
+  // permite Step Into (F11) hacia el algoritmo real dentro de flow.py.
+  //
+  // Si tu extension Python es antigua y no reconoce "debugpy", cambia el
+  // "type" a "python" en cada config.
   "version": "0.2.0",
   "configurations": [
     {
-      // >>> USE THIS ONE TO DEBUG <<<  SHAPLEY_DEBUG=1 activa los breakpoints.
-      "name": "Debug toy DAG (breakpoints)",
+      "name": "Debug toy DAG completo (breakpoints)",
       "type": "debugpy",
       "request": "launch",
       "program": "${workspaceFolder}/toy_dag_shapleyflow.py",
@@ -27,8 +30,7 @@
       "env": { "SHAPLEY_DEBUG": "1" }
     },
     {
-      // Corre el demo completo (PARTES 0-5) SIN detenerse.
-      "name": "Run toy DAG (sin breakpoints)",
+      "name": "Run toy DAG completo (sin breakpoints)",
       "type": "debugpy",
       "request": "launch",
       "program": "${workspaceFolder}/toy_dag_shapleyflow.py",
@@ -38,6 +40,54 @@
       "justMyCode": false,
       "redirectOutput": true,
       "env": { "PYTHONBREAKPOINT": "0" }
+    },
+    {
+      "name": "Ejercicio 1: estructura + traza",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ejercicio1_estructura_traza.py",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "redirectOutput": true,
+      "env": { "SHAPLEY_DEBUG": "1" }
+    },
+    {
+      "name": "Ejercicio 2: exacto vs Monte Carlo",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ejercicio2_exacto_montecarlo.py",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "redirectOutput": true,
+      "env": { "SHAPLEY_DEBUG": "1" }
+    },
+    {
+      "name": "Ejercicio 3: lineal vs no lineal",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ejercicio3_lineal_vs_nolineal.py",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "redirectOutput": true,
+      "env": { "SHAPLEY_DEBUG": "1" }
+    },
+    {
+      "name": "Ejercicio 4: pipeline con datos",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ejercicio4_pipeline_datos.py",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "redirectOutput": true,
+      "env": { "SHAPLEY_DEBUG": "1" }
     }
   ]
 }

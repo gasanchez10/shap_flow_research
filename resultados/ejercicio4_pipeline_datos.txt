@@ -1,0 +1,83 @@
+(esta salida tambien queda guardada en: /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/resultados/ejercicio4_pipeline_datos.txt)
+
+======================================================================
+EJERCICIO 4a -- datos reales (2 filas) + fit_missing_links + GraphExplainer
+======================================================================
+datos sinteticos: n=2000, mecanismo verdadero x = 1.0*s1 + 2.0*s2 + N(0,0.5)
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/ejercicio4_pipeline_datos.py(49)<module>()
+-> g2.add_links(links)
+(Pdb) x.args = ['s1', 's2'] | x.f antes de ajustar = None
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/ejercicio4_pipeline_datos.py(53)<module>()
+-> g2.fit_missing_links(df, method='linear')
+(Pdb) x.f despues de ajustar = <function create_linear_f.<locals>.f_ at 0x125bb4a60>
+
+background : {'s1': np.float64(0.0012), 's2': np.float64(-0.3656), 'x': np.float64(-0.3547)}
+foreground : {'s1': np.float64(0.2987), 's2': np.float64(0.3418), 'x': np.float64(1.5172)}
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/ejercicio4_pipeline_datos.py(63)<module>()
+-> cf2 = expl.shap_values(fg)
+(Pdb) --Return--
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/flow.py(39)_shapley_debug_bp()->None
+-> breakpoint()
+(Pdb) --Return--
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/flow.py(39)_shapley_debug_bp()->None
+-> breakpoint()
+(Pdb) --Return--
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/flow.py(39)_shapley_debug_bp()->None
+-> breakpoint()
+(Pdb) --Return--
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/flow.py(39)_shapley_debug_bp()->None
+-> breakpoint()
+(Pdb) --Return--
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/flow.py(39)_shapley_debug_bp()->None
+-> breakpoint()
+(Pdb) --Return--
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/flow.py(39)_shapley_debug_bp()->None
+-> breakpoint()
+(Pdb) --Return--
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/flow.py(39)_shapley_debug_bp()->None
+-> breakpoint()
+(Pdb) --Return--
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/flow.py(39)_shapley_debug_bp()->None
+-> breakpoint()
+(Pdb) 
+nodos tras prepare_graph (ojo el nodo de ruido AUTOMATICO): ['s2', 'f', 'x', 's1', 'x noise']
+
+--- edge_credit ---
+   x          -> f          : +5.6157
+   s1         -> x          : +0.9045
+   s2         -> x          : +4.2538
+   x noise    -> x          : +0.4574
+
+CHEQUEOS:
+   f(fg)-f(bg)          = +5.6157
+   suma de aristas ->x  = +5.6157   (conservacion en x)
+   => deben coincidir con x->f (eficiencia + conservacion de flujo)
+(estructurado guardado en: /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/resultados/ejercicio4_resultados.json)
+
+======================================================================
+EJERCICIO 4b -- baseline=0/target=1 limpios, sobre el mecanismo ajustado
+======================================================================
+x.f(s1=0, s2=0) = 0.008206   (baseline limpio, sin residuo)
+x.f(s1=1, s2=1) = 3.025903   (target limpio, sin residuo)
+
+background limpio : {'s1': np.float64(0.0), 's2': np.float64(0.0), 'x': np.float64(0.008206402204021)}
+foreground limpio : {'s1': np.float64(1.0), 's2': np.float64(1.0), 'x': np.float64(3.0259026788390035)}
+> /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/ejercicio4_pipeline_datos.py(131)<module>()
+-> cf2b = expl_b.shap_values(fg2)
+(Pdb) 
+nodos tras prepare_graph (sin datos reales -> NO deberia haber nodo de ruido): ['s2', 'x', 's1', 'f']
+
+--- edge_credit (variante limpia, baseline=0/target=1) ---
+   x          -> f          : +9.0531
+   s2         -> x          : +6.0129
+   s1         -> x          : +3.0402
+
+CHEQUEOS (variante limpia):
+   f(fg)-f(bg)          = +9.0531
+   suma de aristas ->x  = +9.0531   (conservacion en x)
+   => con el mecanismo VERDADERO (x=1*s1+2*s2, f=3*x) esperariamos
+      s1->x=+3.0, s2->x=+6.0; la diferencia con lo obtenido es el
+      error de estimacion de la regresion ajustada, no del algoritmo.
+(estructurado guardado en: /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/resultados/ejercicio4b_resultados.json)
+
+FIN Ejercicio 4 (variantes 4a y 4b).

@@ -1,0 +1,22 @@
+(esta salida tambien queda guardada en: /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/resultados/ejercicio2_exacto_montecarlo.txt)
+
+======================================================================
+EJERCICIO 2 -- valor exacto y convergencia Monte Carlo
+======================================================================
+EXACTO (promediando los 2 ordenes a mano):
+   s1->x      = +0.500
+   s2->x      = +0.500
+   x->f       = +1.000
+
+Estimador Monte Carlo de CreditFlow (nruns creciente):
+   nruns=     1  s1->x: media=0.4333  desv=0.4955  rango=[0.00,1.00]
+   nruns=     2  s1->x: media=0.4000  desv=0.3512  rango=[0.00,1.00]
+   nruns=    10  s1->x: media=0.5100  desv=0.1557  rango=[0.00,0.80]
+   nruns=   100  s1->x: media=0.5143  desv=0.0496  rango=[0.43,0.60]
+   nruns=  1000  s1->x: media=0.4956  desv=0.0105  rango=[0.47,0.53]
+   nruns= 10000  s1->x: media=0.4991  desv=0.0051  rango=[0.49,0.51]
+
+   => referencia EXACTA: s1->x = +0.5000 (la media Monte Carlo deberia acercarse a este valor)
+(estructurado guardado en: /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/resultados/ejercicio2_resultados.json)
+
+FIN Ejercicio 2.

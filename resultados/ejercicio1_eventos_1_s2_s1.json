@@ -1,0 +1,127 @@
+{
+  "orden": "[s2, s1]",
+  "eventos": [
+    {
+      "paso": 0,
+      "tipo": "orden_sorteado",
+      "orden": [
+        "s2",
+        "s1"
+      ]
+    },
+    {
+      "paso": 1,
+      "tipo": "otro",
+      "texto": "background s2: 0.0, s1: 0.0"
+    },
+    {
+      "paso": 2,
+      "tipo": "activa_fuente",
+      "nodo": "s2"
+    },
+    {
+      "paso": 3,
+      "tipo": "cambio_valor",
+      "nodo": "s2",
+      "valor_antes": 0.0,
+      "valor_despues": 1.0
+    },
+    {
+      "paso": 4,
+      "tipo": "activa_arista",
+      "origen": "s2",
+      "destino": "x"
+    },
+    {
+      "paso": 5,
+      "tipo": "cambio_valor",
+      "nodo": "x",
+      "valor_antes": 0.0,
+      "valor_despues": 1.0
+    },
+    {
+      "paso": 6,
+      "tipo": "activa_arista",
+      "origen": "x",
+      "destino": "f"
+    },
+    {
+      "paso": 7,
+      "tipo": "cambio_valor",
+      "nodo": "f",
+      "valor_antes": 0.0,
+      "valor_despues": 1.0
+    },
+    {
+      "paso": 8,
+      "tipo": "credito_arista",
+      "arista": "x->f",
+      "delta": 1.0,
+      "acumulado_en_esta_corrida": 1.0
+    },
+    {
+      "paso": 9,
+      "tipo": "credito_arista",
+      "arista": "s2->x",
+      "delta": 1.0,
+      "acumulado_en_esta_corrida": 1.0
+    },
+    {
+      "paso": 10,
+      "tipo": "activa_fuente",
+      "nodo": "s1"
+    },
+    {
+      "paso": 11,
+      "tipo": "cambio_valor",
+      "nodo": "s1",
+      "valor_antes": 0.0,
+      "valor_despues": 1.0
+    },
+    {
+      "paso": 12,
+      "tipo": "activa_arista",
+      "origen": "s1",
+      "destino": "x"
+    },
+    {
+      "paso": 13,
+      "tipo": "cambio_valor",
+      "nodo": "x",
+      "valor_antes": 1.0,
+      "valor_despues": 2.0
+    },
+    {
+      "paso": 14,
+      "tipo": "activa_arista",
+      "origen": "x",
+      "destino": "f"
+    },
+    {
+      "paso": 15,
+      "tipo": "cambio_valor",
+      "nodo": "f",
+      "valor_antes": 1.0,
+      "valor_despues": 1.0
+    },
+    {
+      "paso": 16,
+      "tipo": "credito_arista",
+      "arista": "x->f",
+      "delta": 0.0,
+      "acumulado_en_esta_corrida": 1.0
+    },
+    {
+      "paso": 17,
+      "tipo": "credito_arista",
+      "arista": "s1->x",
+      "delta": 0.0,
+      "acumulado_en_esta_corrida": 0.0
+    }
+  ],
+  "credito_final": {
+    "x->f": 1.0,
+    "s2->x": 1.0,
+    "s1->x": 0.0
+  }
+}

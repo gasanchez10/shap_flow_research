@@ -27,12 +27,13 @@ COMO USARLO
  Todo lo impreso aqui fue verificado ejecutando el repositorio.
 """
 
-import sys, io, contextlib
+import os, sys, io, contextlib
 
-REPO_PATH = '/ruta/a/Shapley-Flow'          # <--- AJUSTA ESTA RUTA
+# Apunta al flow.py "de verdad": la MISMA carpeta donde vive este script.
+# Se resuelve solo, asi funciona aunque muevas o clones el repo en otra ruta.
+REPO_PATH = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, REPO_PATH)
 
-import os
 import numpy as np
 import pandas as pd
 from flow import (Graph, Node, CausalLinks, CreditFlow, GraphExplainer,

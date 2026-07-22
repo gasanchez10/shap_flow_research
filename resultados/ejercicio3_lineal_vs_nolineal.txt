@@ -1,0 +1,21 @@
+(esta salida tambien queda guardada en: /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/resultados/ejercicio3_lineal_vs_nolineal.txt)
+
+======================================================================
+EJERCICIO 3a -- f NO LINEAL (umbral): los 2 ordenes posibles (nruns=1 c/u)
+======================================================================
+   orden [s2, s1]: {'x->f': 1.0, 's2->x': 1.0, 's1->x': 0.0}
+   orden [s1, s2]: {'x->f': 1.0, 's1->x': 1.0, 's2->x': 0.0}
+   => nota como 's1->x' y 's2->x' se INVIERTEN segun el orden
+      (el orden de las fuentes, sorteado al azar, cambia el reparto)
+
+======================================================================
+EJERCICIO 3b -- f LINEAL (f = x): el orden NO importa
+======================================================================
+   x   -> f   : +2.000
+   s2  -> x   : +1.000
+   s1  -> x   : +1.000
+   => con 1 sola corrida ya es exacto: cada fuente aporta su cambio (1.0)
+      (repite este bloque las veces que quieras: el resultado nunca cambia)
+(estructurado guardado en: /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/resultados/ejercicio3_resultados.json)
+
+FIN Ejercicio 3.

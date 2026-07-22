@@ -1,0 +1,24 @@
+{
+  "descripcion": "baseline=0/target=1 limpios (no filas reales); x calculado via el mecanismo ya ajustado",
+  "x_en_baseline": 0.008206402204021,
+  "x_en_target": 3.0259026788390035,
+  "nodos_grafo": [
+    "s2",
+    "x",
+    "s1",
+    "f"
+  ],
+  "edge_credit": {
+    "x->f": 9.053088829904464,
+    "s2->x": 6.0129057830212185,
+    "s1->x": 3.0401830468837785
+  },
+  "chequeos": {
+    "f_fg_menos_f_bg": 9.053088829904947,
+    "suma_aristas_a_x": 9.053088829904997
+  },
+  "referencia_mecanismo_verdadero": {
+    "s1->x": 3.0,
+    "s2->x": 6.0
+  }
+}

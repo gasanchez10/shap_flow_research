@@ -1,0 +1,107 @@
+(esta salida tambien queda guardada en: /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/resultados/ejercicio1_estructura_traza.txt)
+
+======================================================================
+EJERCICIO 1a -- estructura del grafo y estado tras Graph.reset()
+======================================================================
+graph.nodes        : ['x', 's2', 's1', 'f']
+orden topologico   : ['s1', 's2', 'x', 'f']
+fuentes (indeg=0)  : ['s2', 's1']
+
+estado tras reset() -- baseline/target de cada nodo:
+   s1  baseline=[0.] target=[1.] args=[]
+   s2  baseline=[0.] target=[1.] args=[]
+   x   baseline=[0.] target=[2.] args=['s1', 's2']
+   f   baseline=[0.] target=[1.] args=['x']
+
+   => a explicar: f(x)-f(x') = 1.0 - 0.0
+
+======================================================================
+EJERCICIO 1b -- traza verbose de CADA uno de los 2 ordenes posibles
+======================================================================
+
+########## ORDEN DE FUENTES [s1, s2] ##########
+----> using order [s1, s2]
+background s1: 0.0, s2: 0.0
+turn on edge from external source to s1
+s1 changes from 0.0 to 1.0
+turn on edge s1->x
+x changes from 0.0 to 1.0
+turn on edge x->f
+f changes from 0.0 to 1.0
+assign 1.0 credits to x->f
+assign 1.0 credits to s1->x
+turn on edge from external source to s2
+s2 changes from 0.0 to 1.0
+turn on edge s2->x
+x changes from 1.0 to 2.0
+turn on edge x->f
+f changes from 1.0 to 1.0
+assign 0.0 credit to x->f
+assign 0.0 credit to s2->x
+   creditos de esta corrida: {'x->f': 1.0, 's1->x': 1.0, 's2->x': 0.0}
+
+   --- MEMORIA ESTRUCTURADA: como se construyo cada valor de arco (orden [s1, s2]) ---
+   [00] SORTEO   orden de fuentes = ['s1', 's2']
+   [01] ?        background s1: 0.0, s2: 0.0
+   [02] FUENTE   se activa (baseline->target): s1
+   [03] VALOR    s1: 0.0 -> 1.0
+   [04] ARISTA   se activa s1 -> x
+   [05] VALOR    x: 0.0 -> 1.0
+   [06] ARISTA   se activa x -> f
+   [07] VALOR    f: 0.0 -> 1.0
+   [08] CREDITO  x->f      delta=+1.000  acumulado_en_esta_corrida=1.000
+   [09] CREDITO  s1->x     delta=+1.000  acumulado_en_esta_corrida=1.000
+   [10] FUENTE   se activa (baseline->target): s2
+   [11] VALOR    s2: 0.0 -> 1.0
+   [12] ARISTA   se activa s2 -> x
+   [13] VALOR    x: 1.0 -> 2.0
+   [14] ARISTA   se activa x -> f
+   [15] VALOR    f: 1.0 -> 1.0
+   [16] CREDITO  x->f      delta=+0.000  acumulado_en_esta_corrida=1.000
+   [17] CREDITO  s2->x     delta=+0.000  acumulado_en_esta_corrida=0.000
+(estructurado guardado en: /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/resultados/ejercicio1_eventos_0_s1_s2.json)
+
+########## ORDEN DE FUENTES [s2, s1] ##########
+----> using order [s2, s1]
+background s2: 0.0, s1: 0.0
+turn on edge from external source to s2
+s2 changes from 0.0 to 1.0
+turn on edge s2->x
+x changes from 0.0 to 1.0
+turn on edge x->f
+f changes from 0.0 to 1.0
+assign 1.0 credits to x->f
+assign 1.0 credits to s2->x
+turn on edge from external source to s1
+s1 changes from 0.0 to 1.0
+turn on edge s1->x
+x changes from 1.0 to 2.0
+turn on edge x->f
+f changes from 1.0 to 1.0
+assign 0.0 credit to x->f
+assign 0.0 credit to s1->x
+   creditos de esta corrida: {'x->f': 1.0, 's2->x': 1.0, 's1->x': 0.0}
+
+   --- MEMORIA ESTRUCTURADA: como se construyo cada valor de arco (orden [s2, s1]) ---
+   [00] SORTEO   orden de fuentes = ['s2', 's1']
+   [01] ?        background s2: 0.0, s1: 0.0
+   [02] FUENTE   se activa (baseline->target): s2
+   [03] VALOR    s2: 0.0 -> 1.0
+   [04] ARISTA   se activa s2 -> x
+   [05] VALOR    x: 0.0 -> 1.0
+   [06] ARISTA   se activa x -> f
+   [07] VALOR    f: 0.0 -> 1.0
+   [08] CREDITO  x->f      delta=+1.000  acumulado_en_esta_corrida=1.000
+   [09] CREDITO  s2->x     delta=+1.000  acumulado_en_esta_corrida=1.000
+   [10] FUENTE   se activa (baseline->target): s1
+   [11] VALOR    s1: 0.0 -> 1.0
+   [12] ARISTA   se activa s1 -> x
+   [13] VALOR    x: 1.0 -> 2.0
+   [14] ARISTA   se activa x -> f
+   [15] VALOR    f: 1.0 -> 1.0
+   [16] CREDITO  x->f      delta=+0.000  acumulado_en_esta_corrida=1.000
+   [17] CREDITO  s1->x     delta=+0.000  acumulado_en_esta_corrida=0.000
+(estructurado guardado en: /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/resultados/ejercicio1_eventos_1_s2_s1.json)
+(estructurado guardado en: /Users/gsanc/Library/CloudStorage/OneDrive-SoftServe,Inc/PHD_NEW_PAPER/Shapley-Flow/resultados/ejercicio1_resumen_creditos.json)
+
+FIN Ejercicio 1.
